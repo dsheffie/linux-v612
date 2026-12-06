@@ -131,7 +131,9 @@ static inline long load(long dev, unsigned long addr, unsigned long count)
 	if (result)
 		srm_printk("Boot file specification (%s) not implemented\n",
 		       bootfile);
-	return callback_read(dev, count, (void *)addr, boot_size/512 + 1);
+	/* bootlx is padded to whole blocks on disk (objstrip): round up, or a
+	 * loader whose _end is not 512-aligned reads the kernel a block early */
+	return callback_read(dev, count, (void *)addr, (boot_size + 511)/512 + 1);
 }
 
 /*

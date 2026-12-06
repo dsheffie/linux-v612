@@ -48,7 +48,7 @@ $(obj)/bootp.o: $(obj)/ksize.h
 $(obj)/bootpz.o: $(obj)/kzsize.h
 
 $(obj)/ksize.h: $(obj)/vmlinux.nh FORCE
-	echo "#define KERNEL_SIZE `ls -l $(obj)/vmlinux.nh | awk '{print $$5}'`" > $@T
+	echo "#define KERNEL_SIZE `ls -l $(obj)/vmlinux.nh | awk '{print int(($$5 + 511) / 512) * 512}'`" > $@T
 ifdef INITRD
 	[ -f $(INITRD) ] || exit 1
 	echo "#define INITRD_IMAGE_SIZE `ls -l $(INITRD) | awk '{print $$5}'`" >> $@T
@@ -57,7 +57,7 @@ endif
 	rm -f $@T
 
 $(obj)/kzsize.h: $(obj)/vmlinux.nh.gz FORCE
-	echo "#define KERNEL_SIZE `ls -l $(obj)/vmlinux.nh | awk '{print $$5}'`" > $@T
+	echo "#define KERNEL_SIZE `ls -l $(obj)/vmlinux.nh | awk '{print int(($$5 + 511) / 512) * 512}'`" > $@T
 	echo "#define KERNEL_Z_SIZE `ls -l $(obj)/vmlinux.nh.gz | awk '{print $$5}'`" >> $@T
 ifdef INITRD
 	[ -f $(INITRD) ] || exit 1
